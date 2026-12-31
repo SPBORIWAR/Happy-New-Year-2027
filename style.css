@@ -2,15 +2,13 @@
    HAPPY NEW YEAR 2027
    SAHIL ❤️ SAMIKSHA
 
-   PREMIUM ROMANTIC WEBSITE CSS
+   PREMIUM ROMANTIC THEME
 ========================================== */
-
 
 
 /* ==========================
    GLOBAL
 ========================== */
-
 
 *{
     margin:0;
@@ -19,11 +17,8 @@
 }
 
 
-
 html{
-
     scroll-behavior:smooth;
-
 }
 
 
@@ -35,9 +30,7 @@ body{
     'Poppins',
     sans-serif;
 
-
     background:
-
     linear-gradient(
         135deg,
         #050816,
@@ -45,13 +38,11 @@ body{
         #350018
     );
 
-
     color:white;
 
     overflow-x:hidden;
 
 }
-
 
 
 
@@ -65,14 +56,13 @@ body{
 
     position:fixed;
 
-    top:0;
-
-    left:0;
-
     width:100%;
 
     height:100vh;
 
+    top:0;
+
+    left:0;
 
     background:
 
@@ -94,10 +84,10 @@ body{
 
 
     animation:
-    introHide 3s forwards;
-
+    hideIntro 3.5s forwards;
 
 }
+
 
 
 
@@ -106,7 +96,7 @@ body{
     text-align:center;
 
     animation:
-    introZoom 2s ease;
+    zoomIn 2s ease;
 
 }
 
@@ -125,9 +115,11 @@ body{
 
 .intro-content h1{
 
+    color:#ffd700;
+
     font-size:45px;
 
-    color:#ffd700;
+    margin-top:20px;
 
 }
 
@@ -143,15 +135,11 @@ body{
 
 
 
-@keyframes introHide{
-
+@keyframes hideIntro{
 
     0%,80%{
-
         opacity:1;
-
     }
-
 
     100%{
 
@@ -165,10 +153,7 @@ body{
 
 
 
-
-
-@keyframes introZoom{
-
+@keyframes zoomIn{
 
 from{
 
@@ -190,10 +175,7 @@ opacity:1;
 
 
 
-
-
 @keyframes heartbeat{
-
 
 50%{
 
@@ -202,6 +184,8 @@ transform:scale(1.2);
 }
 
 }
+
+
 
 
 
@@ -220,18 +204,17 @@ width:100%;
 
 height:100%;
 
-top:0;
-
 left:0;
 
-pointer-events:none;
+top:0;
 
 overflow:hidden;
+
+pointer-events:none;
 
 z-index:5;
 
 }
-
 
 
 
@@ -263,6 +246,7 @@ opacity:1;
 }
 
 
+
 100%{
 
 transform:
@@ -273,7 +257,6 @@ opacity:0;
 
 }
 
-
 }
 
 
@@ -281,23 +264,20 @@ opacity:0;
 
 
 
-
-
 /* ==========================
- HERO SECTION
+   HERO
 ========================== */
 
 
 .hero{
 
-
 height:100vh;
 
 display:flex;
 
-align-items:center;
-
 justify-content:center;
+
+align-items:center;
 
 text-align:center;
 
@@ -311,6 +291,7 @@ rgba(0,0,0,.8)
 
 url("images/cover.jpg");
 
+
 background-size:cover;
 
 background-position:center;
@@ -319,7 +300,6 @@ background-position:center;
 padding:20px;
 
 }
-
 
 
 
@@ -350,18 +330,13 @@ border:
 
 
 animation:
-
 fadeUp 2s ease;
-
 
 }
 
 
 
-
-
 .hero h1{
-
 
 font-size:60px;
 
@@ -373,7 +348,6 @@ color:#ffd700;
 
 .hero h2{
 
-
 font-size:40px;
 
 margin:20px 0;
@@ -383,7 +357,6 @@ margin:20px 0;
 
 
 .hero p{
-
 
 font-size:24px;
 
@@ -396,7 +369,6 @@ line-height:2;
 
 
 button{
-
 
 margin-top:30px;
 
@@ -425,21 +397,16 @@ cursor:pointer;
 
 transition:.4s;
 
-
 }
 
 
 
 button:hover{
 
-
-transform:scale(1.1);
-
+transform:scale(1.08);
 
 box-shadow:
-
 0 0 30px #ff416c;
-
 
 }
 
@@ -466,18 +433,16 @@ text-align:center;
 
 .countdown-section h2{
 
-
 font-size:38px;
 
 margin-bottom:50px;
-
 
 }
 
 
 
-.countdown{
 
+.countdown{
 
 display:flex;
 
@@ -487,13 +452,11 @@ gap:25px;
 
 flex-wrap:wrap;
 
-
 }
 
 
 
-.countdown div{
-
+.time-box{
 
 width:150px;
 
@@ -513,53 +476,63 @@ backdrop-filter:blur(15px);
 
 font-size:22px;
 
-
 }
 
 
 
-.countdown span{
 
+.time-box span{
 
 display:block;
 
 font-size:55px;
 
-color:#ffd700;
-
 font-weight:bold;
 
+color:#ffd700;
 
 }
-
 
 
 
 
 
 /* ==========================
- COMMON SECTION
+ COMMON SECTIONS
 ========================== */
 
 
 .love-section,
 .timeline-section,
 .gallery-section,
-.letter-section,
-.secret-section{
-
+.secret-section,
+.letter-section{
 
 padding:80px 8%;
 
 text-align:center;
 
+}
+
+
+
+
+.love-section h2,
+.timeline-section h2,
+.gallery-section h2{
+
+font-size:45px;
+
+color:#ffd700;
+
+margin-bottom:40px;
 
 }
 
 
 
-.glass-card{
 
+.glass-card{
 
 background:
 
@@ -568,27 +541,11 @@ rgba(255,255,255,.12);
 
 padding:50px;
 
+
 border-radius:35px;
 
 
-backdrop-filter:blur(15px);
-
-
-}
-
-
-
-.love-section h2,
-.timeline-section h2,
-.gallery-section h2{
-
-
-font-size:45px;
-
-color:#ffd700;
-
-margin-bottom:40px;
-
+backdrop-filter:blur(20px);
 
 }
 
@@ -596,12 +553,12 @@ margin-bottom:40px;
 
 .love-section p{
 
-
 font-size:25px;
 
 line-height:2;
 
 }
+
 
 
 
@@ -614,15 +571,14 @@ line-height:2;
 
 .timeline{
 
-
 display:grid;
 
 grid-template-columns:
+
 repeat(auto-fit,minmax(260px,1fr));
 
 
 gap:30px;
-
 
 }
 
@@ -647,17 +603,13 @@ backdrop-filter:blur(15px);
 
 transition:.4s;
 
-
 }
 
 
 
 .timeline-card:hover{
 
-
-transform:
-translateY(-15px);
-
+transform:translateY(-15px);
 
 }
 
@@ -665,22 +617,19 @@ translateY(-15px);
 
 .timeline-card h3{
 
-
 color:#ffb6c1;
 
 font-size:26px;
 
-
 }
+
 
 
 .timeline-card p{
 
-
 font-size:18px;
 
 line-height:1.8;
-
 
 }
 
@@ -696,16 +645,14 @@ line-height:1.8;
 
 .gallery{
 
-
 display:grid;
 
-
 grid-template-columns:
+
 repeat(auto-fit,minmax(260px,1fr));
 
 
 gap:25px;
-
 
 }
 
@@ -713,10 +660,10 @@ gap:25px;
 
 .gallery-item{
 
-
 height:350px;
 
 overflow:hidden;
+
 
 border-radius:30px;
 
@@ -728,16 +675,13 @@ rgba(255,255,255,.15);
 
 padding:8px;
 
-
 transition:.5s;
-
 
 }
 
 
 
 .gallery-item img{
-
 
 width:100%;
 
@@ -751,17 +695,13 @@ border-radius:25px;
 
 transition:.5s;
 
-
 }
 
 
 
 .gallery-item:hover{
 
-
-transform:
-translateY(-10px);
-
+transform:translateY(-10px);
 
 }
 
@@ -769,9 +709,7 @@ translateY(-10px);
 
 .gallery-item:hover img{
 
-
 transform:scale(1.1);
-
 
 }
 
@@ -781,15 +719,13 @@ transform:scale(1.1);
 
 
 /* ==========================
- SECRET MESSAGE
+ SECRET
 ========================== */
 
 
 #secretMessage{
 
-
 display:none;
-
 
 margin-top:30px;
 
@@ -799,7 +735,7 @@ padding:35px;
 
 background:
 
-rgba(255,255,255,.15);
+rgba(255,255,255,.12);
 
 
 border-radius:30px;
@@ -809,8 +745,8 @@ font-size:22px;
 
 line-height:2;
 
-
 }
+
 
 
 
@@ -843,20 +779,18 @@ border-radius:35px;
 
 backdrop-filter:blur(20px);
 
-
 }
+
 
 
 
 .letter-card h2{
 
+font-size:45px;
 
 color:#ffd700;
 
-font-size:45px;
-
 margin-bottom:40px;
-
 
 }
 
@@ -864,13 +798,11 @@ margin-bottom:40px;
 
 .letter-card p{
 
-
 font-size:23px;
 
 line-height:2;
 
 text-align:left;
-
 
 }
 
@@ -880,15 +812,13 @@ text-align:left;
 
 
 /* ==========================
- FINAL SECTION
+ FINAL
 ========================== */
 
 
 .final-section{
 
-
 min-height:70vh;
-
 
 display:flex;
 
@@ -898,12 +828,9 @@ justify-content:center;
 
 align-items:center;
 
-
 text-align:center;
 
-
 padding:40px;
-
 
 }
 
@@ -911,22 +838,19 @@ padding:40px;
 
 .final-section h1{
 
-
 font-size:55px;
 
 color:#ffd700;
 
-
 }
+
 
 
 .final-section h2{
 
-
 font-size:40px;
 
 margin:20px;
-
 
 }
 
@@ -934,11 +858,9 @@ margin:20px;
 
 .final-section p{
 
-
 font-size:25px;
 
 line-height:2;
-
 
 }
 
@@ -954,13 +876,11 @@ line-height:2;
 
 @keyframes fadeUp{
 
-
 from{
 
 opacity:0;
 
-transform:
-translateY(50px);
+transform:translateY(50px);
 
 }
 
@@ -969,14 +889,11 @@ to{
 
 opacity:1;
 
-transform:
-translateY(0);
+transform:translateY(0);
 
 }
 
-
 }
-
 
 
 
@@ -991,7 +908,6 @@ translateY(0);
 @media(max-width:768px){
 
 
-
 .hero h1{
 
 font-size:38px;
@@ -999,13 +915,11 @@ font-size:38px;
 }
 
 
-
 .hero h2{
 
 font-size:28px;
 
 }
-
 
 
 .hero p{
@@ -1024,7 +938,6 @@ padding:25px;
 
 
 
-
 .countdown div{
 
 width:120px;
@@ -1033,7 +946,7 @@ width:120px;
 
 
 
-.countdown span{
+.time-box span{
 
 font-size:35px;
 
@@ -1041,13 +954,12 @@ font-size:35px;
 
 
 
+
 .love-section h2,
 .timeline-section h2,
 .gallery-section h2{
 
-
 font-size:32px;
-
 
 }
 
@@ -1055,9 +967,15 @@ font-size:32px;
 
 .love-section p{
 
-
 font-size:18px;
 
+}
+
+
+
+.glass-card{
+
+padding:25px;
 
 }
 
@@ -1065,9 +983,7 @@ font-size:18px;
 
 .letter-card{
 
-
 padding:25px 20px;
-
 
 }
 
@@ -1075,9 +991,7 @@ padding:25px 20px;
 
 .letter-card h2{
 
-
 font-size:30px;
-
 
 }
 
@@ -1085,9 +999,7 @@ font-size:30px;
 
 .letter-card p{
 
-
 font-size:17px;
-
 
 }
 
@@ -1095,9 +1007,7 @@ font-size:17px;
 
 .final-section h1{
 
-
 font-size:32px;
-
 
 }
 
@@ -1105,9 +1015,7 @@ font-size:32px;
 
 .final-section h2{
 
-
 font-size:26px;
-
 
 }
 

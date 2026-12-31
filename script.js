@@ -2,13 +2,13 @@
    HAPPY NEW YEAR 2027
    SAHIL ❤️ SAMIKSHA
 
-   Website JavaScript
+   WEBSITE SCRIPT
 ========================================== */
 
 
 
 // ===============================
-// SMOOTH SCROLL TO STORY
+// SMOOTH SCROLL
 // ===============================
 
 
@@ -29,110 +29,83 @@ function scrollToStory(){
 
 
 
+
 // ===============================
-// NEW YEAR COUNTDOWN
+// COUNTDOWN
 // ===============================
 
 
-const newYearDate = new Date(
-    "January 1, 2027 00:00:00"
-).getTime();
+const newYearDate =
+new Date("January 1, 2027 00:00:00")
+.getTime();
+
 
 
 
 function updateCountdown(){
 
 
-    const now = new Date().getTime();
-
-
-    const difference = newYearDate - now;
+const now =
+new Date().getTime();
 
 
 
-    if(difference <= 0){
+const distance =
+newYearDate-now;
 
 
-        const countdownSection =
-        document.querySelector(".countdown-section");
 
+if(distance<=0){
 
-        if(countdownSection){
+document.querySelector(".countdown-section")
+.innerHTML=`
 
-            countdownSection.innerHTML = `
+<h1>
+🎆 नवीन वर्ष २०२७ च्या हार्दिक शुभेच्छा 🎆
+</h1>
 
-            <h1>
-            🎆 नवीन वर्ष २०२७ च्या हार्दिक शुभेच्छा 🎆
-            </h1>
+<h2>
+माझ्या प्रिय समिक्षा ❤️
+</h2>
 
-            <h2>
-            माझ्या प्रिय समिक्षा ❤️
-            </h2>
+`;
 
-            `;
+return;
 
-        }
-
-
-        return;
-
-    }
+}
 
 
 
 
-    const days = Math.floor(
-        difference /
-        (1000 * 60 * 60 * 24)
-    );
+document.getElementById("days").innerHTML =
+Math.floor(distance/(1000*60*60*24));
 
 
 
-    const hours = Math.floor(
-        (difference %
-        (1000 * 60 * 60 * 24))
-        /
-        (1000 * 60 * 60)
-    );
+document.getElementById("hours").innerHTML =
+Math.floor(
+(distance%(1000*60*60*24))
+/
+(1000*60*60)
+);
 
 
 
-    const minutes = Math.floor(
-        (difference %
-        (1000 * 60 * 60))
-        /
-        (1000 * 60)
-    );
+document.getElementById("minutes").innerHTML =
+Math.floor(
+(distance%(1000*60*60))
+/
+(1000*60)
+);
 
 
 
-    const seconds = Math.floor(
-        (difference %
-        (1000 * 60))
-        /
-        1000
-    );
-
-
-
-
-    document.getElementById("days").innerHTML =
-    days;
-
-
-
-    document.getElementById("hours").innerHTML =
-    hours;
-
-
-
-    document.getElementById("minutes").innerHTML =
-    minutes;
-
-
-
-    document.getElementById("seconds").innerHTML =
-    seconds;
+document.getElementById("seconds").innerHTML =
+Math.floor(
+(distance%(1000*60))
+/
+1000
+);
 
 
 
@@ -140,13 +113,10 @@ function updateCountdown(){
 
 
 
-setInterval(
-    updateCountdown,
-    1000
-);
-
+setInterval(updateCountdown,1000);
 
 updateCountdown();
+
 
 
 
@@ -163,66 +133,52 @@ updateCountdown();
 function createHeart(){
 
 
-    const heart =
-    document.createElement("div");
+const heart =
+document.createElement("div");
+
+
+heart.className="heart";
+
+
+heart.innerHTML="❤️";
 
 
 
-    heart.className="heart";
+heart.style.left =
+Math.random()*100+"%";
 
 
 
-    heart.innerHTML="❤️";
+heart.style.fontSize =
+(Math.random()*25+15)+"px";
 
 
 
-    heart.style.left =
-    Math.random()*100 + "%";
+heart.style.animationDuration =
+(Math.random()*5+5)+"s";
 
 
 
-    heart.style.fontSize =
-    Math.random()*25 + 15 + "px";
-
-
-
-    heart.style.animationDuration =
-    Math.random()*5 + 5 + "s";
-
-
-
-    const container =
-    document.getElementById("hearts-container");
-
-
-
-    if(container){
-
-        container.appendChild(heart);
-
-    }
+document
+.getElementById("hearts-container")
+.appendChild(heart);
 
 
 
 
-    setTimeout(()=>{
+setTimeout(()=>{
 
+heart.remove();
 
-        heart.remove();
-
-
-    },8000);
-
+},8000);
 
 
 }
 
 
 
-setInterval(
-    createHeart,
-    500
-);
+setInterval(createHeart,600);
+
 
 
 
@@ -239,34 +195,25 @@ setInterval(
 function showSecret(){
 
 
-    const msg =
-    document.getElementById("secretMessage");
+const message =
+document.getElementById("secretMessage");
 
 
 
-    if(!msg)
-    return;
+if(message.style.display==="block"){
 
-
-
-    if(msg.style.display === "block"){
-
-
-        msg.style.display="none";
-
-
-    }
-    else{
-
-
-        msg.style.display="block";
-
-
-    }
-
+message.style.display="none";
 
 }
 
+else{
+
+message.style.display="block";
+
+}
+
+
+}
 
 
 
@@ -280,150 +227,55 @@ function showSecret(){
 // ===============================
 
 
-
 const music =
 document.getElementById("bgMusic");
 
 
 
-const musicBtn =
-document.getElementById("musicBtn");
+if(music){
 
 
+music.volume=0.5;
 
-
-
-if(music && musicBtn){
-
-
-
-    music.volume = 0.5;
-
-
-
-    // Try autoplay
-
-    window.addEventListener("load",()=>{
-
-
-        music.play()
-
-        .then(()=>{
-
-
-            musicBtn.innerHTML="🔊";
-
-
-        })
-
-
-        .catch(()=>{
-
-
-            console.log(
-            "Autoplay blocked. Waiting for user interaction."
-            );
-
-
-        });
-
-
-
-    });
-
-
-
-
-
-
-
-    // First user interaction starts music
-
-    document.addEventListener("click",function(){
-
-
-        if(music.paused){
-
-
-            music.play();
-
-
-            musicBtn.innerHTML="🔊";
-
-
-        }
-
-
-    },
-    {
-        once:true
-    });
-
-
-
-
-
-
-
-    // Music toggle button
-
-    musicBtn.onclick=function(event){
-
-
-
-        event.stopPropagation();
-
-
-
-
-        if(music.paused){
-
-
-            music.play();
-
-
-            musicBtn.innerHTML="🔊";
-
-
-        }
-
-        else{
-
-
-            music.pause();
-
-
-            musicBtn.innerHTML="🎵";
-
-
-        }
-
-
-
-    };
-
-
-
-}
-
-
-
-
-
-
-
-
-// ===============================
-// PAGE LOAD MESSAGE
-// ===============================
 
 
 window.addEventListener("load",()=>{
 
 
-    console.log(
-    "❤️ Happy New Year 2027 Website Loaded ❤️"
-    );
+music.play()
+.catch(()=>{
+
+
+console.log(
+"Autoplay blocked. Waiting for interaction."
+);
 
 
 });
+
+});
+
+
+
+
+// First touch/click fallback
+
+document.addEventListener(
+"click",
+()=>{
+
+
+if(music.paused){
+
+music.play();
+
+}
+
+
+},
+{
+once:true
+});
+
+
+}
