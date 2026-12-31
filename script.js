@@ -222,3 +222,57 @@ window.onload=function(){
 
 
 };
+
+function showSecret(){
+
+    let msg =
+    document.getElementById("secretMessage");
+
+
+    if(msg.style.display==="block"){
+
+        msg.style.display="none";
+
+    }
+
+    else{
+
+        msg.style.display="block";
+
+    }
+
+}
+
+
+
+
+const music =
+document.getElementById("bgMusic");
+
+
+const musicBtn =
+document.getElementById("musicBtn");
+
+
+
+musicBtn.onclick=function(){
+
+
+if(music.paused){
+
+    music.play();
+
+    musicBtn.innerHTML="🔊";
+
+}
+
+else{
+
+    music.pause();
+
+    musicBtn.innerHTML="🎵";
+
+}
+
+
+}
