@@ -846,15 +846,7 @@ body {
 }
 
 
-.letter-container,
-.love-letter,
-.letter {
-    width: 90%;
-    max-width: 850px;
-    margin: 40px auto;
-    padding: 35px 30px;
-    border-radius: 20px;
-}
+
 
 
 h1,
@@ -873,10 +865,15 @@ h2,
 
 
 p {
-    font-size: clamp(16px, 2.5vw, 22px);
-    line-height: 1.8;
-    text-align: justify;
-    word-break: break-word;
+
+    font-size:clamp(16px,2.5vw,22px);
+
+    line-height:1.8;
+
+    word-break:normal;
+
+    overflow-wrap:break-word;
+
 }
 
 
@@ -903,13 +900,161 @@ p {
 
 
     p {
-        text-align: left;
-        line-height:1.7;
-    }
+
+    font-size:clamp(16px,2.5vw,22px);
+
+    line-height:1.8;
+
+    word-break:normal;
+
+    overflow-wrap:break-word;
+
+}
 
 
     .signature {
         text-align:center;
+    }
+
+
+}
+
+/* ==========================================
+   LOVE LETTER SECTION
+========================================== */
+
+
+.letter-section {
+
+    width:100%;
+
+    padding:80px 20px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+
+
+.letter-card {
+
+
+    width:100%;
+
+    max-width:850px;
+
+
+    padding:50px;
+
+
+    background:
+
+    rgba(255,255,255,0.12);
+
+
+    backdrop-filter:blur(20px);
+
+
+    border-radius:35px;
+
+
+    border:
+
+    1px solid rgba(255,255,255,0.2);
+
+
+    box-shadow:
+
+    0 20px 50px rgba(0,0,0,0.3);
+
+
+    animation:fadeUp 1.5s ease;
+
+
+}
+
+
+
+.letter-card h2 {
+
+
+    text-align:center;
+
+    color:#ffd700;
+
+    font-size:45px;
+
+    margin-bottom:40px;
+
+
+}
+
+
+
+.letter-card p {
+
+
+    font-size:24px;
+
+    line-height:2;
+
+    text-align:left;
+
+    color:white;
+
+
+}
+
+
+
+/* ==========================================
+   MOBILE LOVE LETTER
+========================================== */
+
+
+@media(max-width:768px){
+
+
+    .letter-section {
+
+        padding:50px 15px;
+
+    }
+
+
+
+    .letter-card {
+
+        padding:25px 18px;
+
+        border-radius:25px;
+
+    }
+
+
+
+    .letter-card h2 {
+
+        font-size:30px;
+
+        margin-bottom:25px;
+
+    }
+
+
+
+    .letter-card p {
+
+        font-size:17px;
+
+        line-height:1.9;
+
+        text-align:left;
+
     }
 
 
