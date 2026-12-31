@@ -276,3 +276,82 @@ else{
 
 
 }
+
+// ================================
+// BACKGROUND MUSIC
+// ================================
+
+
+const music = document.getElementById("bgMusic");
+
+const musicBtn = document.getElementById("musicBtn");
+
+
+// Try autoplay
+
+window.addEventListener("load",()=>{
+
+    music.volume = 0.5;
+
+    music.play()
+    .then(()=>{
+
+        musicBtn.innerHTML="🔊";
+
+    })
+    .catch(()=>{
+
+        console.log("Waiting for user interaction");
+
+    });
+
+});
+
+
+
+
+// Start music on first interaction
+
+document.addEventListener("click",function(){
+
+    if(music.paused){
+
+        music.play();
+
+        musicBtn.innerHTML="🔊";
+
+    }
+
+},
+{
+    once:true
+});
+
+
+
+
+// Music button
+
+musicBtn.onclick=function(e){
+
+    e.stopPropagation();
+
+
+    if(music.paused){
+
+        music.play();
+
+        musicBtn.innerHTML="🔊";
+
+    }
+
+    else{
+
+        music.pause();
+
+        musicBtn.innerHTML="🎵";
+
+    }
+
+};
+
