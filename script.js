@@ -17,10 +17,13 @@ function scrollToStory(){
     document
     .getElementById("story")
     .scrollIntoView({
+
         behavior:"smooth"
+
     });
 
 }
+
 
 
 
@@ -50,18 +53,25 @@ function updateCountdown(){
     if(difference <= 0){
 
 
-        document.querySelector(".countdown-section")
-        .innerHTML = `
+        const countdownSection =
+        document.querySelector(".countdown-section");
 
-        <h1>
-        🎆 नवीन वर्ष २०२७ च्या हार्दिक शुभेच्छा 🎆
-        </h1>
 
-        <h2>
-        माझ्या प्रिय समीक्षा ❤️
-        </h2>
+        if(countdownSection){
 
-        `;
+            countdownSection.innerHTML = `
+
+            <h1>
+            🎆 नवीन वर्ष २०२७ च्या हार्दिक शुभेच्छा 🎆
+            </h1>
+
+            <h2>
+            माझ्या प्रिय समिक्षा ❤️
+            </h2>
+
+            `;
+
+        }
 
 
         return;
@@ -77,6 +87,7 @@ function updateCountdown(){
     );
 
 
+
     const hours = Math.floor(
         (difference %
         (1000 * 60 * 60 * 24))
@@ -85,12 +96,14 @@ function updateCountdown(){
     );
 
 
+
     const minutes = Math.floor(
         (difference %
         (1000 * 60 * 60))
         /
         (1000 * 60)
     );
+
 
 
     const seconds = Math.floor(
@@ -102,23 +115,24 @@ function updateCountdown(){
 
 
 
-    document.getElementById("days")
-    .innerHTML = days;
+
+    document.getElementById("days").innerHTML =
+    days;
 
 
 
-    document.getElementById("hours")
-    .innerHTML = hours;
+    document.getElementById("hours").innerHTML =
+    hours;
 
 
 
-    document.getElementById("minutes")
-    .innerHTML = minutes;
+    document.getElementById("minutes").innerHTML =
+    minutes;
 
 
 
-    document.getElementById("seconds")
-    .innerHTML = seconds;
+    document.getElementById("seconds").innerHTML =
+    seconds;
 
 
 
@@ -140,6 +154,7 @@ updateCountdown();
 
 
 
+
 // ===============================
 // FLOATING HEARTS
 // ===============================
@@ -152,7 +167,9 @@ function createHeart(){
     document.createElement("div");
 
 
+
     heart.className="heart";
+
 
 
     heart.innerHTML="❤️";
@@ -174,9 +191,16 @@ function createHeart(){
 
 
 
-    document
-    .getElementById("hearts-container")
-    .appendChild(heart);
+    const container =
+    document.getElementById("hearts-container");
+
+
+
+    if(container){
+
+        container.appendChild(heart);
+
+    }
 
 
 
@@ -195,12 +219,193 @@ function createHeart(){
 
 
 
-
-
 setInterval(
     createHeart,
     500
 );
+
+
+
+
+
+
+
+
+// ===============================
+// SECRET MESSAGE
+// ===============================
+
+
+function showSecret(){
+
+
+    const msg =
+    document.getElementById("secretMessage");
+
+
+
+    if(!msg)
+    return;
+
+
+
+    if(msg.style.display === "block"){
+
+
+        msg.style.display="none";
+
+
+    }
+    else{
+
+
+        msg.style.display="block";
+
+
+    }
+
+
+}
+
+
+
+
+
+
+
+
+
+// ===============================
+// BACKGROUND MUSIC
+// ===============================
+
+
+
+const music =
+document.getElementById("bgMusic");
+
+
+
+const musicBtn =
+document.getElementById("musicBtn");
+
+
+
+
+
+if(music && musicBtn){
+
+
+
+    music.volume = 0.5;
+
+
+
+    // Try autoplay
+
+    window.addEventListener("load",()=>{
+
+
+        music.play()
+
+        .then(()=>{
+
+
+            musicBtn.innerHTML="🔊";
+
+
+        })
+
+
+        .catch(()=>{
+
+
+            console.log(
+            "Autoplay blocked. Waiting for user interaction."
+            );
+
+
+        });
+
+
+
+    });
+
+
+
+
+
+
+
+    // First user interaction starts music
+
+    document.addEventListener("click",function(){
+
+
+        if(music.paused){
+
+
+            music.play();
+
+
+            musicBtn.innerHTML="🔊";
+
+
+        }
+
+
+    },
+    {
+        once:true
+    });
+
+
+
+
+
+
+
+    // Music toggle button
+
+    musicBtn.onclick=function(event){
+
+
+
+        event.stopPropagation();
+
+
+
+
+        if(music.paused){
+
+
+            music.play();
+
+
+            musicBtn.innerHTML="🔊";
+
+
+        }
+
+        else{
+
+
+            music.pause();
+
+
+            musicBtn.innerHTML="🎵";
+
+
+        }
+
+
+
+    };
+
+
+
+}
+
 
 
 
@@ -213,7 +418,7 @@ setInterval(
 // ===============================
 
 
-window.onload=function(){
+window.addEventListener("load",()=>{
 
 
     console.log(
@@ -221,137 +426,4 @@ window.onload=function(){
     );
 
 
-};
-
-function showSecret(){
-
-    let msg =
-    document.getElementById("secretMessage");
-
-
-    if(msg.style.display==="block"){
-
-        msg.style.display="none";
-
-    }
-
-    else{
-
-        msg.style.display="block";
-
-    }
-
-}
-
-
-
-
-const music =
-document.getElementById("bgMusic");
-
-
-const musicBtn =
-document.getElementById("musicBtn");
-
-
-
-musicBtn.onclick=function(){
-
-
-if(music.paused){
-
-    music.play();
-
-    musicBtn.innerHTML="🔊";
-
-}
-
-else{
-
-    music.pause();
-
-    musicBtn.innerHTML="🎵";
-
-}
-
-
-}
-
-// ================================
-// BACKGROUND MUSIC
-// ================================
-
-
-const music = document.getElementById("bgMusic");
-
-const musicBtn = document.getElementById("musicBtn");
-
-
-// Try autoplay
-
-window.addEventListener("load",()=>{
-
-    music.volume = 0.5;
-
-    music.play()
-    .then(()=>{
-
-        musicBtn.innerHTML="🔊";
-
-    })
-    .catch(()=>{
-
-        console.log("Waiting for user interaction");
-
-    });
-
 });
-
-
-
-
-// Start music on first interaction
-
-document.addEventListener("click",function(){
-
-    if(music.paused){
-
-        music.play();
-
-        musicBtn.innerHTML="🔊";
-
-    }
-
-},
-{
-    once:true
-});
-
-
-
-
-// Music button
-
-musicBtn.onclick=function(e){
-
-    e.stopPropagation();
-
-
-    if(music.paused){
-
-        music.play();
-
-        musicBtn.innerHTML="🔊";
-
-    }
-
-    else{
-
-        music.pause();
-
-        musicBtn.innerHTML="🎵";
-
-    }
-
-};
-
